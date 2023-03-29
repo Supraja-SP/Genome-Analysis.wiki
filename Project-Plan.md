@@ -180,7 +180,8 @@ BWA | Annotated bins | BAM files
 
 **Data Organization**
 ***
-[Data Organisation](https://tree.nathanfriend.io/?s=(%27options!(%27fancy!Zue~fullPjhE~ZailLgSlashE~rootDotE)~T(%27T%27Genoq%20Analysis9PreprocessLg%20of%20ReadsVDI827DIXI847R6D_QC_K9Metagenomic%20AssemblyVD5827D5X5847R5K9BLnLgVSummary*27BLned_report.htmlFz%20FZeW0diagram%27%3AF0%3A%7D9Use%20Ldentjion*to%20LdicjWfilWandFfolderFnestLg.*JYou%20can%20evenFJusW0JmarkdownF0Jbullets%27%3A%27)~version!%271%27)*900%20%2056d_qgahit%2Fqtabj_6NA_Zimq7.%208Hypoxic*9z0E!falsW*0I6d_QC_J-%20KOxicLinTsource!V*17WeFXK*37RZtrjatqmez%5Cn%01zqjZXWVTLKJIFE987650*)
+![image](https://user-images.githubusercontent.com/129285507/228558811-9e9f7ec3-b47e-4928-bebb-611635ba8987.png)
+
 
 
 **Summary of the Paper**
