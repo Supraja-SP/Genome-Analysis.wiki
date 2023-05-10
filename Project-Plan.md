@@ -74,13 +74,15 @@ td
 
 S/No | Analysis | Importance | Software | Time | Date
 -- | -- | -- | -- | -- | --
-1 | Raw data filtering | The data from   the SRA repository will remove adapter sequences, low quality bases, and   reads below a certain length threshold. The output will be a set of high   quality reads. | Trimmomatic or FastQC | 45m - 1hr | 31-03-2023
-2 | Metagenome assembly | Megahit,   Trinity, or Quast will be used to assemble the high quality reads into   contigs | Megahit | 4hr - 6hr | 13-04-2023
-3 | Binning | Metabat will   be used to cluster contigs into genomic bins | Metabat | 30m - 1hr | 14-04-2023
-4 | Evaluation of   assembly and bins | Quality check of   assembly and bins to assess the completeness and contamination of the genomic   bins and assign them to taxonomic units using CheckM. | CheckM/Quast | 45m - 2hr | 18-04-2023
-5 | Basic phylogenetic   placement of bins | Basic phylogenetic   placement of bins (Taxonomic ID) using Phylophlan/BWA. | Phylophlan/BWA | 1hr - 2hr | 25-04-2023
-6 | Functional annotation | Functional annotation   and identification of genes using Braker. | Braker | 6hr - 8hr | 26-04-2023
-7 | Analysis of activity   (expression level) of different bins | Analysis of   activity (expression level) of different bins using R-programming | BWA | 4hr - 6hr | 02-05-2023
+1 | Raw data filtering | Preprocessing of the reads and performing quality check before and after trimming | Trimmomatic and FastQC | 45m - 1hr | 31-03-2023
+2 | Metagenome assembly | Assembly of high quality reads into contigs | Megahit | 4hr - 6hr | 13-04-2023
+3 | Evaluation of the assembly | Quality check of the assembled reads | MetaQuast | 1hr - 2hr | 14-04-2023
+4 | Binning | Binning of assembled contigs | Metabat | 30m - 1hr | 14-04-2023
+5 | Evaluation of the bins | Quality check of the bins to assess the completeness and contamination | CheckM | 45m - 2hr | 18-04-2023
+6 | Functional annotation | Functional annotation and identification of genes | Prokka | 6hr - 8hr | 26-04-2023
+7 | Mapping RNA reads | Mapping of RNA reads to the bins | BWA + SAMtools | 1hr - 2hr | 27-04-2023
+8 | Phylogenetic placement of bins | Basic phylogenetic placement of bins (Taxonomic ID) using Phylophlan | Phylophlan | 1hr - 2hr | 28-04-2023
+9 | Read counting | Analysis of activity (expression level) of different bins | HTseq | 4hr - 6hr | 02-05-2023
 
 
 
