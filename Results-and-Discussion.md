@@ -104,5 +104,43 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 **9.Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
 * No I cannot see other letters, meaning the assembly has processed read correction and there are no ambiguities or missing base.
 
+# Assembly Evaluation (MetaQuast)
+
+|Assembly:SRR4342129|final.contigs|
+|:----|:----|
+|# contigs (>= 0 bp)|223007|
+|# contigs (>= 1000 bp)|27107|
+|# contigs (>= 5000 bp)|1117|
+|# contigs (>= 10000 bp)|235|
+|# contigs (>= 25000 bp)|26|
+|# contigs (>= 50000 bp)|8|
+|Total length (>= 0 bp)|149147075|
+|Total length (>= 1000 bp)|53543017|
+|Total length (>= 5000 bp)|9907516|
+|Total length (>= 10000 bp)|4121323|
+|Total length (>= 25000 bp)|1233552|
+|Total length (>= 50000 bp)|631329|
+|# contigs|98270|
+|Largest contig|131551|
+|Total length|101182384|
+|GC (%)|46.87|
+|N50|1059|
+|N75|686|
+|L50|24239|
+|L75|54487|
+|# N's per 100 kbp|0|
+
+
+**1.What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+* N50 and N90 are metrics are useful in evaluating the quality of an assembly because they indicate the length of the longest contigs and the proportion of the assembly that they cover. 
+* N50 - length of the shortest contig that covers 50% of the total assembly length
+* N90 - length of the shortest contig that covers 90% of the total assembly length. 
+* Different measures are useful for different purposes such as completeness is a measure of the proportion of the genome that is present in the assembly, while the number of ORFs (Open Reading Frames) provides an indication of the gene content of the assembly, we cannot completely rely on type of method.
+
+**2.How does your assembly compare with the reference assembly? What can have caused the differences?**
+* Since our data is limited to a subset of the original dataset used in the article we have lesser number of contigs. 
+* The article had obtained 28080 contigs above 3 kbp and the largest contig was under 495 kbp, while the largest contig obtained in our project is 131551 bp for one of the sample. 
+* Our assembly is more fragmented compared to the [article](https://doi.org/10.1128/mBio)
+
 
  
