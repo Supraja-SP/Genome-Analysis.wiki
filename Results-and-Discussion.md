@@ -145,4 +145,7 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 * Our assembly is more fragmented compared to the assembly mentioned in the [article](https://doi.org/10.1128/mBio.01017-17) and the fine-tuning parameters used for the assembling the contigs and the quality of raw reads has will cause the assembly to look inferior, but its not a bad assembly.
 
 **4.When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?**
-* Yes, it is predicted that not all contigs in a metagenomic assembly will map to the reference genomes. This is so that any unknown or uncharacterized organisms or strains that may be present in the sample being sequenced can be excluded from the reference databases.
+* Yes, it is predicted that not all contigs in a metagenomic assembly will map to the reference genomes, because any unknown or uncharacterized organisms or strains that may be present in the sample being sequenced can be excluded from the reference databases.
+
+
+
