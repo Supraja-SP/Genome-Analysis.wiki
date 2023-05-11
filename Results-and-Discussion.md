@@ -1,6 +1,6 @@
 # Reads preprocessing (FASTQC) 
 
-### 1. What is the structure of a FASTQ file?
+1. What is the structure of a FASTQ file?
 
 ```@SRR4342129.1/1 MADRID:252:C5PKHACXX:6:1101:2163:2230 length=101```
 ```TCTGTTTTGAGTTTTTTATTCCTCGATGCCGTGTAGTTTCGCTTTTTACCACCCTTGTACTCACATGTGCATTCCGAGCATTCCAAGTGAATTGTCTCTCT```
@@ -12,7 +12,7 @@
 * Third line - Separator line - which starts with the "+" symbol and may optionally include the same header information as the first line. In this case, the separator line is "+SRR4342129.1/1 MADRID:252:C5PKHACXX:6:1101:2163:2230 length=101".
 * Fourth line - Quality scores - which represent the confidence in each base call in the DNA sequence. Quality scores are typically represented as ASCII characters, with higher scores indicating higher confidence. In this case, the quality scores are "BCCFDFFFHHHHHJJJJJJJIJJJJJJJJJJDHHIIJJJJJJJJJJJJJICGIIIJIHGHHHHHFFFFFFEEEEEEDDDDDDDEEDDCDDEFEDDEDDDDD"
 
-### 2. How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+2. How is the quality of the data stored in the FASTQ files? How are paired reads identified?
 
 ### Data storage
 * The fastqc data is obtained in html format containing the summary report of per base statistics. The file contains sequences and phred scores assigned to each of them in ASCII characters. 
@@ -35,7 +35,7 @@ The quality scores appear to drop going from the beginning toward the end of the
 The reads have been trimmed and adapter sequences and the low quality reads have been filtered out, hence the quality is improved. Example: SRR4342137
 ![image](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/b78f4516-7378-45f5-ade3-604684985808)
 
-### 3. What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+3. What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
 
 * The issues such as adapter contamination, sequence duplication, low base quality scores will cause hinderance in downstream analysis. They might arise due to:
 * Contamination by sequencing adapters: Sequencing adapters are used to speed up the sequencing process, but occasionally, during library preparation, they can ligate to genomic DNA or cDNA fragments, resulting in adapter contamination in the sequencing data. 
@@ -45,7 +45,7 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 # Reads preprocessing (Trimmomatic)
 
-### 1. How many reads have been discarded after trimming?
+1. How many reads have been discarded after trimming?
 
 |     RNA Reads      |SRR4342137|SRR4342139|
 |--------------------|----------|----------|
