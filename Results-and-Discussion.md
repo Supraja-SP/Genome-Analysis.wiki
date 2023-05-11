@@ -147,5 +147,11 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 **4.When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?**
 * Yes, it is predicted that not all contigs in a metagenomic assembly will map to the reference genomes, because any unknown or uncharacterized organisms or strains that may be present in the sample being sequenced can be excluded from the reference databases.
 
+# Binning (Metabat)
 
 
+**1.Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
+
+* The contig coverage is the average number of reads that cover a particular nucleotide position in the contig.
+* The Tetranucleotide frequency is the frequency of each combination of four nucleotides in the contig. 
+* These two features are suitable to use because they can distinguish between contigs that belong to different genomes, which have different coverage and tetranucleotide frequencies.
