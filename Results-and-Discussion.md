@@ -140,10 +140,9 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 **2.How does your assembly compare with the reference assembly? What can have caused the differences?**
 * Since our data is limited to a subset of the original dataset used in the article we have lesser number of contigs. 
 * The article had obtained 28080 contigs above 3 kbp and the largest contig was under 495 kbp, while the largest contig obtained in our project is smaller than the largest contig in the primary assembly.
-* Our assembly is more fragmented compared to the assembly mentioned in the [article](https://doi.org/10.1128/mBio.01017-17) and the fine-tuning parameters used for the assembling the contigs and the quality of raw reads will cause the difference.
 
-**3.Why do you think your assembly is better/worse than the public one? **
+**3.Why do you think your assembly is better/worse than the public one?**
+* Our assembly is more fragmented compared to the assembly mentioned in the [article](https://doi.org/10.1128/mBio.01017-17) and the fine-tuning parameters used for the assembling the contigs and the quality of raw reads has will cause the assembly to look inferior, but its not a bad assembly.
 
-
-
- 
+**4.When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?**
+* Yes, it is predicted that not all contigs in a metagenomic assembly will map to the reference genomes. This is so that any unknown or uncharacterized organisms or strains that may be present in the sample being sequenced can be excluded from the reference databases.
