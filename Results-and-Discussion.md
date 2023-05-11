@@ -139,8 +139,11 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 **2.How does your assembly compare with the reference assembly? What can have caused the differences?**
 * Since our data is limited to a subset of the original dataset used in the article we have lesser number of contigs. 
-* The article had obtained 28080 contigs above 3 kbp and the largest contig was under 495 kbp, while the largest contig obtained in our project is 131551 bp for one of the sample. 
-* Our assembly is more fragmented compared to the [article](https://doi.org/10.1128/mBio)
+* The article had obtained 28080 contigs above 3 kbp and the largest contig was under 495 kbp, while the largest contig obtained in our project is smaller than the largest contig in the primary assembly.
+* Our assembly is more fragmented compared to the assembly mentioned in the [article](https://doi.org/10.1128/mBio.01017-17) and the fine-tuning parameters used for the assembling the contigs and the quality of raw reads will cause the difference.
+
+**3.Why do you think your assembly is better/worse than the public one? **
+
 
 
  
