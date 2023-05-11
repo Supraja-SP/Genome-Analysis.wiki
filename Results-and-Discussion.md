@@ -102,5 +102,7 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 * Due to variations in the techniques and algorithms each assembler employs, multiple assemblers may perform differently on the same data.
 
 **9.Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
-* No I cannot see other letters, meaning the assembly has processed read correction and there are no ambiguities or missing base .
+* No I cannot see other letters, meaning the assembly has processed read correction and there are no ambiguities or missing base.
+
+
  
