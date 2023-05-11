@@ -15,7 +15,8 @@
 ### 2. How is the quality of the data stored in the FASTQ files? How are paired reads identified?
 
 ### Data storage
-The fastqc data is obtained in html format containing the summary report of per base statistics. The file contains sequences and phred scores assigned to each of them in ASCII characters. Since the data is paired - second line containing the DNA sequence would have reverse reads, containing the same headers in the same order. For example: SRR4342129_1-forward and SRR4342129_2-reverse are paired reads.
+* The fastqc data is obtained in html format containing the summary report of per base statistics. The file contains sequences and phred scores assigned to each of them in ASCII characters. 
+* Since the data is paired - second line containing the DNA sequence would have reverse reads, containing the same headers in the same order. For example: SRR4342129_1-forward and SRR4342129_2-reverse are paired reads.
 
 ### FASTQC data:
 * The below image is "Per base sequence quality" result obtained from fastqc.html which provides measure of the accuracy of the base call at each position in the sequence, indicating the probability that the base call is correct. The higher the Phred score, the lower the error probability and the greater the confidence in the base call. 
@@ -43,3 +44,57 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 * Base calls of low quality can be an indication of problems with the sequencing chemistry, depth, or sequencing errors.
 
 # Reads preprocessing (Trimmomatic)
+
+### 1. How many reads have been discarded after trimming?
+
+|     RNA Reads      |SRR4342137|SRR4342139|
+|--------------------|----------|----------|
+| Input read pairs   |1304686   |1213040   |
+| Trimmed reads      |793925    |666644    |
+| Discarded reads    |510761    |546396    | 
+
+### 2. How can this affect your future analyses and results?
+* Quantitatively there would significant reduction in the sequencing depth since most of the reads would be trimmed and this might have affect on expression studies
+* In situations where gene expression levels are low, sequencing may or may not capture them, and the captured reads may have low confidence intervals. Consequently, during trimming, such reads may be identified as noise or low quality and subsequently discarded.
+
+### 3. How is the quality of your data after trimming?
+* Trimming the sequences eliminates low-quality read and adapter sequences while improving the quality of the read as a whole. 
+
+### 4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+* Reduce read contamination and noise in the data, according to the [manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) 
+* LEADING: Cut bases off the start of a read, if below a threshold quality
+* TRAILING: Cut bases off the end of a read, if below a threshold quality
+* SLIDINGWINDOW: Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold.
+
+# Metagenome assembly (MEGAHIT)
+
+### 1. What information can you get from the plots and reports given by the assembler (if you get any)?
+* A de Bruijn graph can be constructed for metagenome sequence by choosing an iterative k-mer steps and its split the original sequence into k-mer components. The graph is connected by pairing of k-mers with overlaps between the first k-1 nucleotides and the last k-1 nucleotides.
+* Convert the k-mer file `~/intermediate_contigs` from fasta to fastg by using  `megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg` command that would be used to develop a graph in [Bandage](https://github.com/rrwick/Bandage)
+
+### 2.What intermediate steps generate informative output about the assembly?
+* k-mer strategy - designed for metagenomics assembly to recover low coverage sequence. 
+* De Bruijn graphs - To comprehend the assembly process and spot potential problems, develop and visualize .
+* Contig statistics - N50 value, number of contigs assembled, sizes of the min and max contigs, total number of bases.
+* For example: SRR4342129 - `223007 contigs, total 149147075 bp, min 200 bp, max 131551 bp, avg 668 bp, N50 699 bp`
+
+### 3.How many contigs do you expect? How many do you obtain?
+* 223007 contigs - SRR4342129
+* 216789 contigs - SRR4342133
+
+### 4.What is the difference between a ‘contig’ and a ‘unitig’?
+* A contig is a contiguous stretch of assembled DNA sequence that is derived from a single DNA fragment while a unitig is a sequence that spans a repeat region and can only be found once in the final assembly.
+
+### 5.What is the difference between a ‘contig’ and a ‘scaffold’?
+* A contig is a contiguous stretch of assembled DNA sequence without any gaps. A scaffold, on the other hand, is a set of contigs that are ordered and oriented based on paired-end or mate-pair information. A scaffold may contain gaps between the contigs, which are represented by N's in the sequence.
+
+### 6.What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+* K-mers are contiguous sequences of length k that are obtained from the input reads. K-mer size is an important parameter in de novo assembly because it determines the level of complexity that the assembler can handle. A small k-mer size (e.g., 21) will result in a more complex assembly and may not be able to resolve repeat regions, while a larger k-mer size (e.g., 91) will simplify the assembly but may miss small variations or errors in the data. The optimal k-mer size depends on the size and complexity of the genome or metagenome being assembled, and the sequencing depth.
+
+### 7.Some assemblers can include a read-correction step before doing the assembly.
+
+
+What is this step doing?
+- How different do different assemblers perform for the same data?
+- Can you see any other letter apart from AGTC in your assembly? If so, what are
+those?
