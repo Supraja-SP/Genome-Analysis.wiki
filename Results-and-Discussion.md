@@ -155,3 +155,5 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 * The contig coverage is the average number of reads that cover a particular nucleotide position in the contig.
 * The Tetranucleotide frequency is the frequency of each combination of four nucleotides in the contig. 
 * These two features are suitable to use because they can distinguish between contigs that belong to different genomes, which have different coverage and tetranucleotide frequencies.
+
+**2.Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
