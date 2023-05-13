@@ -117,7 +117,7 @@ Command : [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/03_me
 
 Input:
 
-* trimmed_file.fastq.gz #both forward and reverse
+* trimmed_DNA_file.fastq.gz #both forward and reverse
 
 Parameters:
 
@@ -126,11 +126,9 @@ Parameters:
 
 Output:
 
-* -o file_megahit_outfile
+* -o final.contig.fa
 
 ***
-
-  
 
 **1. What information can you get from the plots and reports given by the assembler (if you get any)?**
 * A de Bruijn graph can be constructed for metagenome sequence by choosing an iterative k-mer steps and its split the original sequence into k-mer components. The graph is connected by pairing of k-mers with overlaps between the first k-1 nucleotides and the last k-1 nucleotides.
@@ -170,7 +168,7 @@ Output:
 
 # Assembly Evaluation (MetaQuast)
 
-Meta Genome Quality Assessment Tool used for evaluating the quality of a metagenomic assembly. Since our samples are unclutivated and we have no reference genome to map to hence metaquast analyzes only completeness of the genome. 
+Meta Genome Quality Assessment Tool used for evaluating the quality of a metagenomic assembly. Since our samples are unclutivated and we have no reference genome to map to hence the output files produce only Icarus.html file that allows you to visualize the size and arrangement of contigs in the genome assembly.
 
 ***
 Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/04_metaquast.sh)
@@ -179,7 +177,7 @@ Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/04_met
 
 Input:
 
-* Output of megahit - final.contig.fa
+* Output of megahit - DNA_final.contig.fa
 
 Parameters:
 
@@ -235,7 +233,36 @@ Output:
 
 # Binning (Metabat)
 
+Metabat clusters the contigs into genome bins based on sequence composition and coverage across multiple samples.
+***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/05_metabat.sh)
 
+`metabat2 -i ~/DNA_final.contig.fa -o ~/out_dir -bam ~/file.bam`
+
+Input:
+
+* Output of megahit -DNA_final.contig.fa
+* bam file of Output of megahit
+
+Output:
+
+* bins containing fa files
+
+***
+|bin name|# contigs|
+|:----|:----|
+|bins_29_1|67|
+|bins_29_2|229|
+|bins_29_3|391|
+|bins_29_4|387|
+|bins_29_5|493|
+|bins_29_6|1266|
+|bins_29_8|58|
+|bins_29_9|135|
+|bins_29_10|171|
+|bins_29_11|221|
+|bins_29_12|231|
+|Total contigs|3649|
 
 **1.Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
 
@@ -243,4 +270,16 @@ Output:
 * The Tetranucleotide frequency is the frequency of each combination of four nucleotides in the contig. 
 * These two features are suitable to use because they can distinguish between contigs that belong to different genomes, which have different coverage and tetranucleotide frequencies.
 
-**2.Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
+**2.Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.**
+
+|Contigs  |SRR4342129|
+|:----|:----|
+|Bins|3649|
+|Metagenome|98270|
+|Not binned|94621|
+
+**3.Do the numbers add up? Is this expected? What does it mean?**
+
+* Low sequencing coverage and Short contig length: The assembly was started with small dataset, and most of the contigs are less than 1kbp, hence metabat failed to confidently assign the contigs to genome bins.
+
+* Complexity of the metagenome: Metagenomes are complex and moreover it contains genome of uncultivated bacteria which may be highly complex and may have overlaps, hence with different species and strains involved its difficult to accurately bin contigs based on coverage and composition alone.
