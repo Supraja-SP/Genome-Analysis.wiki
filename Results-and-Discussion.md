@@ -3,6 +3,8 @@
 The raw data for this study was obtained from the SRA repository, NCBI. Since the sequence data is huge and is computationally challenging to download, trimmed DNA reads and untrimmed RNA reads were provided in fastq format. Quality checks were performed for both DNA and RNA before and after trimming to assess the effects of trimming. Running FastQC provides researchers with a fair understanding of the read quality, allowing them to carefully design downstream experiments. Starting with good quality data is essential for gene assembly and contig annotation. 
 
 ***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/01_fastqc.sh)
+
 Input:  
 
 * file.fastq.gz  # Both the forward and reverse sequences
