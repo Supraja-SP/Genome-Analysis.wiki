@@ -52,6 +52,10 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 # Reads preprocessing (Trimmomatic)
 
+Quality control of RNA reads is crucial to obtain high quality reads for downstream analysis. In order to achieve this, we used Trimmomatic tool to remove adapter sequences and filter out low quality bases, as well as to trim low quality regions of the reads using the sliding window parameter. The removal of low quality bases and adapter sequences enabled us to obtain high quality reads for further analysis, which is crucial for accurate gene expression quantification and annotation of contigs.
+***
+Input : 
+
 **1. How many reads have been discarded after trimming?**
 
 |     RNA Reads      |SRR4342137|SRR4342139|
