@@ -3,8 +3,14 @@
 The raw data for this study was obtained from the SRA repository, NCBI. Since the sequence data is huge and is computationally challenging to download, trimmed DNA reads and untrimmed RNA reads were provided in fastq format. Quality checks were performed for both DNA and RNA before and after trimming to assess the effects of trimming. Running FastQC provides researchers with a fair understanding of the read quality, allowing them to carefully design downstream experiments. Starting with good quality data is essential for gene assembly and contig annotation. 
 
 ***
-* Input: file.fastq.gz       # Both the forward and reverse sequences
-* Output: file.fastqc.zip and file.fastqc.html
+Input:  
+
+* file.fastq.gz  # Both the forward and reverse sequences
+
+Output: 
+
+* file.fastqc.zip
+* file.fastqc.html
 ***
 
 **1. What is the structure of a FASTQ file?**
@@ -55,6 +61,20 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 Quality control of RNA reads is crucial to obtain high quality reads for downstream analysis. In order to achieve this, we used Trimmomatic tool to remove adapter sequences and filter out low quality bases, as well as to trim low quality regions of the reads using the sliding window parameter. The removal of low quality bases and adapter sequences enabled us to obtain high quality reads for further analysis, which is crucial for accurate gene expression quantification and annotation of contigs.
 ***
 Input : 
+
+* RNA reads of both forward and reverse sequences in fastq.gz format
+
+Parameters: Refer to the [manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+
+* LEADING:3
+* TRAILING:3
+* SLIDINGWINDOW:4:15
+* MINLEN:36
+* Adapters: ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.39/rackham/adapters/TruSeq3-PE.fa:2:30:10
+
+Output:
+
+* Trimmed RNA reads in fastq.gz format
 
 **1. How many reads have been discarded after trimming?**
 
