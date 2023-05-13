@@ -335,7 +335,8 @@ Output:
 **4.Is it useful to have a rough ID of your assembled genome? Why?**
 * It might provide some insights into potential functions and ecological roles of the organism, and also help with functional annotation.
 
-#Functional Annotation (Prokka)
+# Functional Annotation (Prokka)
+
 To identify the roles of these microorganisms, it is crucial to determine the expression levels of their genes, which first requires identifying which genes are present in their genomes. As we have already assembled and binned the DNA reads, the next step is to predict the regions of the genome that potentially contain protein coding regions or CDS. This can be achieved through various methods. Using prokka it is possible to identify genes and protein coding regions (CDS) in the assembled and binned DNA reads.
 ***
 Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/tree/main)
@@ -352,15 +353,30 @@ Output:
 
 ***
 
-* 
 **1. What types of features are detected by the software? Which ones are more reliable a priori?**
 * The types of features detected by prokka were: contigs, bases, CDS, tmRNA, tRNA, rRNA and hypothetical regions.
 
 **2.How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+| |SRR4342129|SRR4342133|
+|:----|:----|:----|
+|Hypothetical|95512|111996|
+|Enzymes|34688|43721|
+|Total RNA|5731|7679|
+|tRNA|1865|2354|
+|rRNA|274|398|
 
-- Why is it more difficult to do the functional annotation in eukaryotic genomes?
-- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
-would you tackle that problem?
-- How can you evaluate the quality of the obtained functional annotation?
-- How comparable are the results obtained from two different structural annotation
-softwares?
+* The genome binning process was not accurate, some of the contigs could be misclassified, resulting in missing or incomplete genes since the metagenome was assembled based on uncultivated bacteria's without reference genome.
+
+**2.Why is it more difficult to do the functional annotation in eukaryotic genomes?**
+* When compared to prokaryotic genomes, eukaryotic genomes are often bigger and more complex, with a higher percentage of non-coding regions and alternative splicing. This makes it more difficult to recognize and annotate protein-coding genes with accuracy.
+
+**3.How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+* Based on the table provided, there are 95,512 genes annotated as "hypothetical protein" in SRR4342129 and 111,996 genes annotated as "hypothetical protein" in SRR4342133.
+* Comparative genome analysis can be performed to identify putative function of the genes.
+
+**4.How can you evaluate the quality of the obtained functional annotation?**
+* The e-value should be kept in mind to evaluate how significant are the results, the lower the e-value the more significant the results are. The quality of functional annotation can be evaluated by assessing the accuracy of the predicted gene functions based on e-value, the lower the e-value the more significant the results are.
+* Other annotation softwares such as ab initio annotation and homology based can be further used.
+
+**5.How comparable are the results obtained from two different structural annotation softwares?**
+* If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or the matching start and end positions of CDSs. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case
