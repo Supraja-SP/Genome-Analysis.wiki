@@ -100,7 +100,26 @@ Output:
 
 # Metagenome assembly (MEGAHIT)
 
+Using megahit we can reconstruct genomes from mixed microbial communities. It uses k-mer strategy to construct contigs from overlapping reads, which can then be further scaffolded into larger sequences. Here, trimmed DNA sequences are scaffolded into larger metagenome assembly of all the uncultivated bacteria.
 
+***
+Command : [Script]
+
+`megahit --kmin-1pass --k-list 59,79,99 -1 SRR4342129_1.paired.trimmed.fastq.gz -2 SRR4342129_2.paired.trimmed.fastq.gz -o SRR4342129_megahit_outfile`
+
+Input:
+
+* trimmed_file.fastq.gz #both forward and reverse
+* --kmin-1pass # to reduce computational capacity
+* --k-list 59,79,99 # k-mer loops 
+
+Output:
+
+* -o file_megahit_outfile
+
+***
+
+  
 
 **1. What information can you get from the plots and reports given by the assembler (if you get any)?**
 * A de Bruijn graph can be constructed for metagenome sequence by choosing an iterative k-mer steps and its split the original sequence into k-mer components. The graph is connected by pairing of k-mers with overlaps between the first k-1 nucleotides and the last k-1 nucleotides.
