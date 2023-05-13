@@ -283,3 +283,55 @@ Output:
 * Low sequencing coverage and Short contig length: The assembly was started with small dataset, and most of the contigs are less than 1kbp, hence metabat failed to confidently assign the contigs to genome bins.
 
 * Complexity of the metagenome: Metagenomes are complex and moreover it contains genome of uncultivated bacteria which may be highly complex and may have overlaps, hence with different species and strains involved its difficult to accurately bin contigs based on coverage and composition alone.
+
+# Bin Evaluation (CheckM)
+
+To check for quality and completeness of microbial genome bins. Each bin generated from checkm contains hmmer.tree file that provides a phylogenetic tree that shows the evolutionary relationships between the identified marker genes and their homologs in other organisms.
+***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/06_checkm.sh)
+
+`checkm lineage_wf --reduced_tree -t 4 -x fa ~/MetaBat/bins29 ~/CheckM_29_results`
+
+Input:
+
+* bin directory
+
+Parameter:
+
+*-reduced-tree #generates a reduced version of the tree file for faster loading and processing.
+
+Output:
+
+* concatenated fasta file
+* hmmer 
+
+***
+|bin name|Genome size|# contigs|N50 (contigs)|# scaffolds|N50 (scaffolds)|
+|:----|:----|:----|:----|:----|:----|
+|bins_29_1|227768|67|3265|67|3265|
+|bins_29_2|1345474|229|6907|229|6907|
+|bins_29_3|2244890|391|6267|391|6267|
+|bins_29_4|1899168|387|5096|387|5096|
+|bins_29_5|2369902|493|5109|493|5109|
+|bins_29_6|5225122|1266|4091|1266|4091|
+|bins_29_8|1469638|58|36784|58|36784|
+|bins_29_9|451935|135|3190|135|3190|
+|bins_29_10|825364|171|5053|171|5053|
+|bins_29_11|1025444|221|4830|221|4830|
+|bins_29_12|988886|231|4391|231|4391|
+
+**1.How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
+* CheckM calculates genome completion by comparing existing marker genes in the genome with a collection of conserved marker genes in a set of bacterial and archaeal genomes.
+* Completeness score - percentage of these conserved marker genes that are present in the genome.
+* Contamination score - percentage of marker genes that were found in multiple copies or in other genomes.
+* While marker gene set is not universal, upto some extend it will reflect the completeness of the genome.
+
+**2.What is the difference between the estimates of “contamination” and “heterogeneity”?**
+* The heterogeneity score depicts how much genetic variation there is within the genome, whereas the contamination score reveals how much DNA from external sources may be present in the genome.
+
+**3.How precise are the taxonomic ID’s you initially got?**
+* Not precise at all, since these IDs are provided based on similarity between genomes of other species, for uncultivated bacterial species it is problematic and also if they are unrelated species.
+
+**4.Is it useful to have a rough ID of your assembled genome? Why?**
+* It might provide some insights into potential functions and ecological roles of the organism, and also help with functional annotation.
+
