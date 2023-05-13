@@ -5,6 +5,8 @@ The raw data for this study was obtained from the SRA repository, NCBI. Since th
 ***
 Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/01_fastqc.sh)
 
+`fastqc SRR4342137.1.T-forward-P.fastq.gz SRR4342137.2.T-reverse-P.fastq.gz`
+
 Input:  
 
 * file.fastq.gz  # Both the forward and reverse sequences
@@ -62,6 +64,10 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 Quality control of RNA reads is crucial to obtain high quality reads for downstream analysis. In order to achieve this, I used Trimmomatic tool to remove adapter sequences and filter out low quality bases, as well as to trim low quality regions of the reads using the sliding window parameter. The removal of low quality bases and adapter sequences enabled us to obtain high quality reads for further analysis, which is crucial for accurate gene expression quantification and annotation of contigs.
 ***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/02_trimmomatic.sh)
+
+`trimmomatic PE SRR4342137.1.fastq.gz SRR4342137.2.fastq.gz SRR4342137.1.T-forward-P.fastq.gz SRR4342137.1.T-forward-uP.fastq.gz SRR4342137.2.T-reverse-P.fastq.gz SRR4342137.2.T-reverse-uP.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.39/rackham/adapters/TruSeq3-PE.fa:2:30:10`
+
 Input : 
 
 * RNA reads of both forward and reverse sequences in fastq.gz format
@@ -112,6 +118,9 @@ Command : [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/03_me
 Input:
 
 * trimmed_file.fastq.gz #both forward and reverse
+
+Parameters:
+
 * --kmin-1pass # to reduce computational capacity
 * --k-list 59,79,99 # k-mer loops 
 
@@ -161,6 +170,28 @@ Output:
 
 # Assembly Evaluation (MetaQuast)
 
+Meta Genome Quality Assessment Tool used for evaluating the quality of a metagenomic assembly. Since our samples are unclutivated and we have no reference genome to map to hence metaquast analyzes only completeness of the genome. 
+
+***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/04_metaquast.sh)
+
+`metaquast.py --max-ref-num 0 ~/final.contigs.fa -o ~/MetaQuast/meta29`
+
+Input:
+
+* Output of megahit - final.contig.fa
+
+Parameters:
+
+* --max-ref-num 0 # when there is no reference available
+
+Output:
+
+* report.pdf
+* icarus.html
+
+***
+
 |Assembly:SRR4342129|final.contigs|
 |:----|:----|
 |# contigs (>= 0 bp)|223007|
@@ -203,6 +234,7 @@ Output:
 * Yes, it is predicted that not all contigs in a metagenomic assembly will map to the reference genomes, because any unknown or uncharacterized organisms or strains that may be present in the sample being sequenced can be excluded from the reference databases.
 
 # Binning (Metabat)
+
 
 
 **1.Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
