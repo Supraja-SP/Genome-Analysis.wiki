@@ -1,7 +1,10 @@
 # Reads preprocessing (FASTQC) 
 
-The DNA raw reads were trimmed, while the RNA data remained untrimmed. Quality checks were performed for both DNA and RNA before and after trimming to assess the effects of trimming. Running FastQC provides researchers with a fair understanding of the read quality, allowing them to carefully design downstream experiments. Starting with good quality data is essential for gene assembly and contig annotation. To perform this step, the input must be in the zipped FastQ format, and the output is obtained in the form of a zipped folder and HTML file, which provides per-base quality data.
+The raw data for this study was obtained from the SRA repository, NCBI. Since the sequence data is huge and is computationally challenging to download, trimmed DNA reads and untrimmed RNA reads were provided in fastq format. Quality checks were performed for both DNA and RNA before and after trimming to assess the effects of trimming. Running FastQC provides researchers with a fair understanding of the read quality, allowing them to carefully design downstream experiments. Starting with good quality data is essential for gene assembly and contig annotation. 
 
+***
+* Input: file.fastq.gz       # Both the forward and reverse sequences
+* Output: file.fastqc.zip and file.fastqc.html
 ***
 
 **1. What is the structure of a FASTQ file?**
