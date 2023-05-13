@@ -379,4 +379,6 @@ Output:
 * Other annotation softwares such as ab initio annotation and homology based can be further used.
 
 **5.How comparable are the results obtained from two different structural annotation softwares?**
-* If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or the matching start and end positions of CDSs. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case
+* If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or the matching start and end positions of CDSs. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case.
+
+
