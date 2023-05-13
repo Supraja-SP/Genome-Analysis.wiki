@@ -103,7 +103,7 @@ Output:
 Using megahit we can reconstruct genomes from mixed microbial communities. It uses k-mer strategy to construct contigs from overlapping reads, which can then be further scaffolded into larger sequences. Here, trimmed DNA sequences are scaffolded into larger metagenome assembly of all the uncultivated bacteria.
 
 ***
-Command : [Script]
+Command : [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/03_megahit.sh)
 
 `megahit --kmin-1pass --k-list 59,79,99 -1 SRR4342129_1.paired.trimmed.fastq.gz -2 SRR4342129_2.paired.trimmed.fastq.gz -o SRR4342129_megahit_outfile`
 
