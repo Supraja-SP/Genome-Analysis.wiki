@@ -384,9 +384,7 @@ Output:
 * If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or similar start and end positions of CDS. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case.
 
 # Phylogenetic placement of bins (Phylophlan)
-* In order to derive the evolutionary relations of the environmental samples and metagenomes to identify the microbial diversity we use phylophlan.
-* It identifies the marker genes present in the input data and aligns them to a reference alignment of the same genes. 
-* From these alignments, PhyloPhlAn constructs a phylogenetic tree that represents the evolutionary relationships among the microbial taxa present in the input data.
+* In order to derive the evolutionary relations of the environmental samples and metagenomes to identify the microbial diversity we use phylophlan. It identifies the marker genes present in the input data and aligns them to a reference alignment of the same genes. From these alignments, PhyloPhlAn constructs a phylogenetic tree that represents the evolutionary relationships among the microbial taxa present in the input data.
 ***
 Commands: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/08_phylophlan.sh#L49)
 
@@ -408,6 +406,27 @@ Output:
 * Presence of more data with putative referencing would increase the taxonomy classification's accuracy.
 * Erroneous ID leads to incorrect functional predictions and biased biological and ecological interpretations.
 
+# RNA Mapping (BWA)
+
+In BWA (Burrows-Wheeler Aligner), the latest version of BWA-MEM was used to map low-divergent sequences against a large reference genome. It is mainly used for mapping short-read Illumina data to a reference genome or a set of contigs.
+
+***
+
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/09_bwa_mapping.sh)
+
+`bwa mem $bin_dir_29 $rna_dir_37/SRR4342137.1.T-forward-P.fastq.gz $rna_dir_37/SRR4342137.2.T-reverse-P.fastq.gz | \`
+    `samtools view -u -b - > $out_dir1/$bin_name.bam`
+
+Input:
+
+* bins from metabat output
+* RNA trimmed contigs
+
+Output:
+
+* .bam file 
+
+***
 
 
 
