@@ -335,3 +335,32 @@ Output:
 **4.Is it useful to have a rough ID of your assembled genome? Why?**
 * It might provide some insights into potential functions and ecological roles of the organism, and also help with functional annotation.
 
+#Functional Annotation (Prokka)
+To identify the roles of these microorganisms, it is crucial to determine the expression levels of their genes, which first requires identifying which genes are present in their genomes. As we have already assembled and binned the DNA reads, the next step is to predict the regions of the genome that potentially contain protein coding regions or CDS. This can be achieved through various methods. Using prokka it is possible to identify genes and protein coding regions (CDS) in the assembled and binned DNA reads.
+***
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/tree/main)
+
+`prokka --prefix $bin_1 ~/home/supraja/Genome_project/DNA_data/MetaBat/bins29/bin_1.fa --outdir ~/Prokka29/bin_1`
+
+Input:
+
+* Fasta files of metabat bins
+
+Output:
+
+* .gff files containing annotations
+
+***
+
+* 
+**1. What types of features are detected by the software? Which ones are more reliable a priori?**
+* The types of features detected by prokka were: contigs, bases, CDS, tmRNA, tRNA, rRNA and hypothetical regions.
+
+**2.How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
