@@ -35,6 +35,8 @@ Output:
 * The fastqc data is obtained in html format containing the summary report of per base statistics. The file contains sequences and phred scores assigned to each of them in ASCII characters. 
 * Since the data is paired - second line containing the DNA sequence would have reverse reads, containing the same headers in the same order. For example: SRR4342129_1-forward and SRR4342129_2-reverse are paired reads.
 
+
+
 **FASTQC data:**
 * The below image is "Per base sequence quality" result obtained from fastqc.html which provides measure of the accuracy of the base call at each position in the sequence, indicating the probability that the base call is correct. The higher the Phred score, the lower the error probability and the greater the confidence in the base call. 
 
@@ -379,6 +381,34 @@ Output:
 * Other annotation softwares such as ab initio annotation and homology based can be further used.
 
 **5.How comparable are the results obtained from two different structural annotation softwares?**
-* If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or the matching start and end positions of CDSs. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case.
+* If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or similar start and end positions of CDS. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case.
+
+# Phylogenetic placement of bins (Phylophlan)
+* In order to derive the evolutionary relations of the environmental samples and metagenomes to identify the microbial diversity we use phylophlan.
+* It identifies the marker genes present in the input data and aligns them to a reference alignment of the same genes. 
+* From these alignments, PhyloPhlAn constructs a phylogenetic tree that represents the evolutionary relationships among the microbial taxa present in the input data.
+***
+Commands: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/08_phylophlan.sh#L49)
+
+`phylophlan -i input/metagenome -d phylophlan --diversity high -f $configs/supermatrix_aa.cfg`
+
+Input:
+
+* .faa file from prokka output
+
+Output:
+
+* nwk.tree
+
+***
+**1. How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
+
+* The quality of the metagenome data and the limitations of the annotation software prevents the taxonomy IDs from being extremely accurate. 
+* Cross-validating the results with other annotation databases would be an ideal way of increasing accuracy of the taxonomic IDs. 
+* Presence of more data with putative referencing would increase the taxonomy classification's accuracy.
+* Erroneous ID leads to incorrect functional predictions and biased biological and ecological interpretations.
+
+
+
 
 
