@@ -58,7 +58,7 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 # Reads preprocessing (Trimmomatic)
 
-Quality control of RNA reads is crucial to obtain high quality reads for downstream analysis. In order to achieve this, we used Trimmomatic tool to remove adapter sequences and filter out low quality bases, as well as to trim low quality regions of the reads using the sliding window parameter. The removal of low quality bases and adapter sequences enabled us to obtain high quality reads for further analysis, which is crucial for accurate gene expression quantification and annotation of contigs.
+Quality control of RNA reads is crucial to obtain high quality reads for downstream analysis. In order to achieve this, I used Trimmomatic tool to remove adapter sequences and filter out low quality bases, as well as to trim low quality regions of the reads using the sliding window parameter. The removal of low quality bases and adapter sequences enabled us to obtain high quality reads for further analysis, which is crucial for accurate gene expression quantification and annotation of contigs.
 ***
 Input : 
 
@@ -75,6 +75,7 @@ Parameters: Refer to the [manual](http://www.usadellab.org/cms/uploads/supplemen
 Output:
 
 * Trimmed RNA reads in fastq.gz format
+***
 
 **1. How many reads have been discarded after trimming?**
 
@@ -98,6 +99,8 @@ Output:
 * SLIDINGWINDOW: Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold.
 
 # Metagenome assembly (MEGAHIT)
+
+
 
 **1. What information can you get from the plots and reports given by the assembler (if you get any)?**
 * A de Bruijn graph can be constructed for metagenome sequence by choosing an iterative k-mer steps and its split the original sequence into k-mer components. The graph is connected by pairing of k-mers with overlaps between the first k-1 nucleotides and the last k-1 nucleotides.
