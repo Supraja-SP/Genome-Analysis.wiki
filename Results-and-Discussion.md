@@ -298,6 +298,9 @@ The functional annotations would be performed by prokka on the features recognis
 * If we had a reference genome available, it would be possible to compare the results of different structural annotation software by looking at features such as the number of tRNA genes or similar start and end positions of CDS. However, since we are working with a metagenome that lacks a reference genome, comparing different software is not feasible in our case.
 
 # Phylogenetic placement of bins (Phylophlan)
+
+![image](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/0d663e7b-29ed-4fc7-9088-0c52b6edb75e)
+
 **1. How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
 
 * The quality of the metagenome data and the limitations of the annotation software prevents the taxonomy IDs from being extremely accurate. 
