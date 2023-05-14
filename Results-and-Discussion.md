@@ -428,20 +428,50 @@ Output:
 
 ***
 **1.What percentage of your reads map back to your contigs? Why do you think that is?**
-The percentage of reads that map back to contigs will vary depending on the quality and complexity of the assembly, as well as the mapping parameters and quality of the reads themselves. A higher percentage of reads mapping back to contigs may indicate a higher quality assembly, while a lower percentage may suggest issues such as contamination or incomplete assembly.
+
+* The percentage of reads that map back to contigs will vary depending on the quality and complexity of the assembly, as well as the mapping parameters and quality of the reads themselves. A higher percentage of reads mapping back to contigs may indicate a higher quality assembly, while a lower percentage may suggest issues such as contamination or incomplete assembly.
 
 **2.What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
-*Sometimes reads may not map back to the genes in the assembly due to inappropriate binning strategy and sequencing errors or incomplete annotations.
-*The Eukaryotic genome are more complex and contains alternative splicing sites and more introns than exons, more junk DNA compared to prokaryotes. 
+
+* Sometimes reads may not map back to the genes in the assembly due to inappropriate binning strategy and sequencing errors or incomplete annotations.
+* The Eukaryotic genome are more complex and contains alternative splicing sites and more introns than exons, more junk DNA compared to prokaryotes. 
 
 **3.What percentage of reads map to genes?**
+
 * The depth and quality of the sequencing as well as the quality and completeness of the annotation will determine the proportion of reads that map to genes. A larger proportion of reads mapping to genes may signify better annotation and sequencing, whereas a smaller proportion may imply poorer annotation or sequencing.
 
 **4.How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
+
 * Reads that do not map to genes may be non-coding areas of the genome, they can arise from insufficient annotation, contamination, or sequencing mistakes. 
 
 **5.What do you interpret from your read coverage differences across the genome?**
+
 * Variations in read coverage across the genome can reveal information about how genes are expressed and regulated. Greater coverage in certain areas may be a sign of increased expression or more active regulation of the corresponding genes.
 
 **6.Do you see big differences between replicates?**
+
 * Replicate differences might reflect biological or technical variance in the samples. 
+
+# Counting reads (HTseq)
+
+Command: [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/10_htseq.sh)
+
+`htseq-count -f bam -r pos -t CDS -i ID --stranded=no ${bin} <(sed '/^##FASTA/Q' ${prokka_bin29}/${bin_dir_name}/${bin_dir_name}.gff) > ${out_dir}/${bin_dir_name}_counts.out`
+
+Input:
+
+* .sorted.bam file of megahit assembly
+* .gff annotation file from prokka output
+
+Output:
+
+* CDS counts of the assembly file.counts
+
+***
+**1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+
+
+**2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+
+* The relative abundance of various species or genes in the metagenome can still be usefully determined by the read counts. We can determine functional differences or similarities between the microbial communities by comparing the numbers of individual genes or pathways across various samples or situations.
