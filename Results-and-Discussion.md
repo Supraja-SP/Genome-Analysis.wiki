@@ -431,17 +431,17 @@ Output:
 The percentage of reads that map back to contigs will vary depending on the quality and complexity of the assembly, as well as the mapping parameters and quality of the reads themselves. A higher percentage of reads mapping back to contigs may indicate a higher quality assembly, while a lower percentage may suggest issues such as contamination or incomplete assembly.
 
 **2.What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
-* Sometimes reads may not map back to the genes in the assembly due to inappropriate binning strategy and sequencing errors or incomplete annotations.
+*Sometimes reads may not map back to the genes in the assembly due to inappropriate binning strategy and sequencing errors or incomplete annotations.
 *The Eukaryotic genome are more complex and contains alternative splicing sites and more introns than exons, more junk DNA compared to prokaryotes. 
 
 **3.What percentage of reads map to genes?**
-The percentage of reads that map to genes will depend on the quality and completeness of the annotation, as well as the sequencing depth and quality. A higher percentage of reads mapping to genes may indicate higher quality annotation and sequencing, while a lower percentage may suggest incomplete annotation or low quality sequencing.
+* The depth and quality of the sequencing as well as the quality and completeness of the annotation will determine the proportion of reads that map to genes. A larger proportion of reads mapping to genes may signify better annotation and sequencing, whereas a smaller proportion may imply poorer annotation or sequencing.
 
 **4.How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
-The reads that do not map to genes may represent non-coding regions of the genome or may indicate issues such as incomplete annotation, contamination, or sequencing errors. The proportion of non-coding regions will depend on the genome being studied and the type of sequencing data used.
+* Reads that do not map to genes may be non-coding areas of the genome, they can arise from insufficient annotation, contamination, or sequencing mistakes. 
 
 **5.What do you interpret from your read coverage differences across the genome?**
-Differences in read coverage across the genome can provide insights into gene expression and regulation. Higher coverage in certain regions may indicate higher expression or more active regulation of those genes.
+* Variations in read coverage across the genome can reveal information about how genes are expressed and regulated. Greater coverage in certain areas may be a sign of increased expression or more active regulation of the corresponding genes.
 
 **6.Do you see big differences between replicates?**
-Differences between replicates may indicate technical variability or biological variation between samples. Careful analysis and statistical testing can help distinguish between these possibilities.
+* Replicate differences might reflect biological or technical variance in the samples. 
