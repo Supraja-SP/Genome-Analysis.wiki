@@ -220,6 +220,35 @@ More information on the checkM results can be found here.
 |bins_29_9|k__Bacteria (UID203)|16.46|0|0|
 |bins_29_1|root (UID1)|4.17|0|0|
 
+![bin_qa_plot](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/29bff72a-1428-4130-bf16-25f170a71779)
+
+|Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
+|:----|:----|:----|:----|:----|
+|bins_33_1|k__Bacteria (UID203)|100|281.69|3.12|
+|bins_33_4|c__Gammaproteobacteria (UID4274)|99.18|1.35|14.29|
+|bins_33_8|k__Bacteria (UID2565)|96.48|0|0|
+|bins_33_12|k__Bacteria (UID203)|94.83|115.14|45.12|
+|bins_33_7|k__Bacteria (UID2495)|94.51|0|0|
+|bins_33_11|k__Bacteria (UID3187)|90.92|2.14|0|
+|bins_33_21|k__Archaea (UID2)|87.86|101.99|36.09|
+|bins_33_9|k__Bacteria (UID2495)|84.15|0.55|100|
+|bins_33_19|k__Bacteria (UID203)|79.94|8.15|3.85|
+|bins_33_20|o__Actinomycetales (UID1663)|72.76|1.62|50|
+|bins_33_22|p__Euryarchaeota (UID3)|67.6|1.6|25|
+|bins_33_2|o__Actinomycetales (UID1696)|67.1|15.37|9.62|
+|bins_33_13|k__Bacteria (UID2565)|65.55|3.45|66.67|
+|bins_33_14|k__Bacteria (UID3187)|58.94|15.28|18.52|
+|bins_33_5|k__Bacteria (UID203)|38.79|3.45|50|
+|bins_33_17|p__Euryarchaeota (UID3)|36.75|1.26|100|
+|bins_33_10|k__Bacteria (UID203)|26.57|0|0|
+|bins_33_3|k__Bacteria (UID203)|24.76|0|0|
+|bins_33_15|k__Bacteria (UID203)|23.43|0|0|
+|bins_33_18|p__Actinobacteria (UID1454)|19.45|0|0|
+|bins_33_6|k__Archaea (UID2)|16.82|0|0|
+|bins_33_16|k__Bacteria (UID203)|14.66|0|0|
+
+![bin_qa_plot](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/de24b029-b769-4bd2-b197-5f34fc704e1b)
+
 
 **2.What is the difference between the estimates of “contamination” and “heterogeneity”?**
 * The heterogeneity score depicts how much genetic variation there is within the genome, whereas the contamination score reveals how much DNA from external sources may be present in the genome.
@@ -328,9 +357,50 @@ The functional annotations would be performed by prokka on the features recognis
 
 # RNA Mapping (BWA)
 
+|bin name|SRR4342137|%mapped reads|SRR4342139|%mapped reads|
+|:----|:----|:----|:----|:----|
+|bins_1|795|0.05%|77199|5.79%|
+|bins_2|12116|1%|2768|0.21%|
+|bins_3|8738|0.55%|3150|0.24%|
+|bins_4|12420|0.78%|6735|0.51%|
+|bins_5|5434|0.34%|18806|1.41%|
+|bins_6|110413|6.95%|660|0.05%|
+|bins_7|1067|0.07%|7163|0.54%|
+|bins_8|5565|0.35%|1963|0.15%|
+|bins_9|3250|0.20%|3197|0.24%|
+|bins_10|103804|6.54%|785|0.06%|
+|bins_11|1254|0.08%|14381|1.08%|
+|bins_12|12817|0.81%|14896|1.12%|
+|bins_13| | |2285|0.17%|
+|bins_14| | |6455|0.48%|
+|bins_15| | |385|0.03%|
+|bins_16| | |1|0%|
+|bins_17| | |3012|0.23%|
+|bins_18| | |129|0.01%|
+|bins_19| | |8308|0.62%|
+|bins_20| | |4181|0.31%|
+|bins_21| | |147366|11.04%|
+|bins_22| | |5579|0.42%|
+
 **1.What percentage of your reads map back to your contigs? Why do you think that is?**
 
-* The percentage of reads that map back to contigs will vary depending on the quality and complexity of the assembly, as well as the mapping parameters and quality of the reads themselves. A higher percentage of reads mapping back to contigs may indicate a higher quality assembly, while a lower percentage may suggest issues such as contamination or incomplete assembly.
+|File Name|Total Reads|Mapped Reads|% Mapped|Properly Paired Reads|% Properly Paired|
+|:----|:----|:----|:----|:----|:----|
+|bins_29_1|1587850|795|0.05|716|0.05|
+|bins_29_2|1587850|12116|0.76|5730|0.36|
+|bins_29_3|1587855|8738|0.55|8366|0.53|
+|bins_29_4|1587852|12420|0.78|10516|0.66|
+|bins_29_5|1587851|5434|0.34|4566|0.29|
+|bins_29_6|1587936|110413|6.95|102854|6.48|
+|bins_29_7|1587851|1067|0.07%|1026|0.06%|
+|bins_29_8|1587851|5565|0.35%|5336|0.34%|
+|bins_29_9|1587851|3250|0.20%|3120|0.20%|
+|bins_29_10|1588301|103804|6.54%|97888|6.16%|
+|bins_29_11|1587850|1254|0.08%|1202|0.08%|
+|bins_29_12|1587851|12817|0.81%|9782|0.62%|
+
+* The assembly's quality and complexity, the reads' own quality, the mapping parameters, and the assembly's overall complexity will all affect the proportion of reads that map back to contigs. 
+* An assembly with a larger percentage of reads that map back to contigs is likely to be of higher quality than one with a lower percentage, which might point to contamination or an incomplete assembly.
 
 **2.What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
