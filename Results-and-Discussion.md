@@ -197,11 +197,29 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 |bins_29_11|1025444|221|4830|221|4830|
 |bins_29_12|988886|231|4391|231|4391|
 
+More information on the checkM results can be found here.
+
 **1.How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
 * CheckM calculates genome completion by comparing existing marker genes in the genome with a collection of conserved marker genes in a set of bacterial and archaeal genomes.
 * Completeness score - percentage of these conserved marker genes that are present in the genome.
 * Contamination score - percentage of marker genes that were found in multiple copies or in other genomes.
 * While marker gene set is not universal, upto some extend it will reflect the completeness of the genome.
+
+|Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
+|:----|:----|:----|:----|:----|
+|bins_29_6|root (UID1)|100|343.16|3.94|
+|bins_29_10|k__Archaea (UID2)|94.21|83.82|38.61|
+|bins_29_8|p__Euryarchaeota (UID3)|82.8|0|0|
+|bins_29_3|k__Archaea (UID2)|80.61|58.46|58.62|
+|bins_29_4|k__Bacteria (UID2565)|74.29|1.43|25|
+|bins_29_5|k__Bacteria (UID1453)|65.73|3.58|33.33|
+|bins_29_11|o__Actinomycetales (UID1663)|48.91|1.51|80|
+|bins_29_12|o__Actinomycetales (UID1663)|48.83|2.07|40|
+|bins_29_2|k__Bacteria (UID203)|32.76|0|0|
+|bins_29_7|k__Bacteria (UID1453)|29.52|0.46|66.67|
+|bins_29_9|k__Bacteria (UID203)|16.46|0|0|
+|bins_29_1|root (UID1)|4.17|0|0|
+
 
 **2.What is the difference between the estimates of “contamination” and “heterogeneity”?**
 * The heterogeneity score depicts how much genetic variation there is within the genome, whereas the contamination score reveals how much DNA from external sources may be present in the genome.
