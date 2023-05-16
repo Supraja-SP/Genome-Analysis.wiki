@@ -205,6 +205,20 @@ More information on the checkM results can be found here.
 * Contamination score - percentage of marker genes that were found in multiple copies or in other genomes.
 * While marker gene set is not universal, upto some extend it will reflect the completeness of the genome.
 
+The below information was obtained by running commands:
+
+`checkm analyze /home/supraja/Genome_project/DNA_data/CheckM/CheckM_29_results/lineage.ms \
+/home/supraja/Genome_project/DNA_data/MetaBat/bins29/bins_fa_files -x .fa \
+/home/supraja/Genome_project/DNA_data/CheckM/analyse`
+
+
+We will obtain bins and storage as two directories. Then run:
+
+`checkm qa /home/supraja/Genome_project/DNA_data/CheckM/CheckM_29_results/lineage.ms \
+/home/supraja/Genome_project/DNA_data/CheckM/analyse`
+
+The complete table generated below can be found [here](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_29_stat.tsv)
+
 |Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
 |:----|:----|:----|:----|:----|
 |bins_29_6|root (UID1)|100|343.16|3.94|
@@ -220,7 +234,22 @@ More information on the checkM results can be found here.
 |bins_29_9|k__Bacteria (UID203)|16.46|0|0|
 |bins_29_1|root (UID1)|4.17|0|0|
 
+The below graph can be obtained by using the [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_qa_plot.sh)
+
 ![bin_qa_plot](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/29bff72a-1428-4130-bf16-25f170a71779)
+
+The below information was obtained by running commands:
+
+`checkm analyze /home/supraja/Genome_project/DNA_data/CheckM/CheckM_33_results/lineage.ms \
+/home/supraja/Genome_project/DNA_data/MetaBat/bins33/bins_fa_files -x .fa \
+/home/supraja/Genome_project/DNA_data/CheckM/analyse`
+
+We will obtain bins and storage as two directories. Then run:
+
+`checkm qa /home/supraja/Genome_project/DNA_data/CheckM/CheckM_33_results/lineage.ms /home/supraja/Genome_project/DNA_data/CheckM/CheckM_33_results/analyse`
+
+The complete table generated below can be found [here]()
+
 
 |Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
 |:----|:----|:----|:----|:----|
@@ -246,6 +275,8 @@ More information on the checkM results can be found here.
 |bins_33_18|p__Actinobacteria (UID1454)|19.45|0|0|
 |bins_33_6|k__Archaea (UID2)|16.82|0|0|
 |bins_33_16|k__Bacteria (UID203)|14.66|0|0|
+
+The below graph can be obtained by using the [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin33_qa_plot.sh)
 
 ![bin_qa_plot](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/de24b029-b769-4bd2-b197-5f34fc704e1b)
 
