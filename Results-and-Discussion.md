@@ -458,6 +458,21 @@ The of reads mapped from each bin is given below. The RNA reads (SRR4342137) was
 # Counting reads (HTseq)
 **1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
+|Bin|Reads mapping to genes|Percentage of reads mapping to genes|
+|:----|:----|:----|
+|bins_29_1|0|0|
+|bins_29_2|130|0.016418619|
+|bins_29_3|195|0.024648662|
+|bins_29_4|18|0.00227742|
+|bins_29_5|70|0.008825213|
+|bins_29_6|1921|0.253355543|
+|bins_29_7|57|0.007182867|
+|bins_29_8|128|0.016167414|
+|bins_29_9|92|0.011601616|
+|bins_29_10|982|0.129676337|
+|bins_29_11|71|0.008947148|
+|bins_29_12|20|0.002521067|
+
 
 
 **2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
