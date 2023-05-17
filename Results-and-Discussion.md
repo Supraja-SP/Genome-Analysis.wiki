@@ -282,7 +282,7 @@ The below graph can be obtained by using the [Script](https://github.com/Supraja
 * The heterogeneity score depicts how much genetic variation there is within the genome, whereas the contamination score reveals how much DNA from external sources may be present in the genome.
 
 **3.How precise are the taxonomic ID’s you initially got?**
-* Not precise at all, since these IDs are provided based on similarity between genomes of other species, for uncultivated bacterial species it is problematic and also if they are unrelated species.
+* Not precise at all, since these IDs are provided based on similarity between genomes of other species, for uncultivated bacterial species it is problematic and especially if they are unrelated species.
 
 **4.Is it useful to have a rough ID of your assembled genome? Why?**
 * It might provide some insights into potential functions and ecological roles of the organism, and also help with functional annotation.
@@ -306,7 +306,7 @@ The functional annotations would be performed by prokka on the features recognis
 |bins_29_11:|BLAPMHIJ|
 |bins_29_12:|IEGCGHNC|
 
-The table below is just a glimpse of the information stored in bins with features and CDs locus tag mentioned along with one of its function. Teh information below can be obtained in
+The table below is just a glimpse of the information stored in bins with features and CDs locus tag mentioned along with one of its function. This information below can be obtained in `bin_file_name.tbl format`.
 
 |bins |Feature|Start|End|Type|EC_number|gene|locus_tag|product|
 |:----|:----|:----|:----|:----|:----|:----|:----|:----|
