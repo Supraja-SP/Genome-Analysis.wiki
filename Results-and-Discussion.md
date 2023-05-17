@@ -183,6 +183,16 @@ The reads have been trimmed and adapter sequences and the low quality reads have
 
 # Bin Evaluation (CheckM)
 
+The below information was obtained by running commands:
+
+`checkm analyze /home/supraja/Genome_project/DNA_data/CheckM/CheckM_29_results/lineage.ms \
+/home/supraja/Genome_project/DNA_data/MetaBat/bins29/bins_fa_files -x .fa \
+/home/supraja/Genome_project/DNA_data/CheckM/analyse`
+
+The below table can be fetched from `/home/supraja/Genome_project/DNA_data/CheckM/analyse/storage/bin_stats.tree.tsv` and the complete table for [SRR4342129](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_29_stat.tsv) and [SRR4342133](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_33_stat.tsv).
+
+Example result for SRR4342129:
+
 |bins of SRR4342129|Genome size|# contigs|N50 (contigs)|# scaffolds|N50 (scaffolds)|
 |:----|:----|:----|:----|:----|:----|
 |bins_29_1|227768|67|3265|67|3265|
@@ -205,19 +215,12 @@ More information on the checkM results can be found here.
 * Contamination score - percentage of marker genes that were found in multiple copies or in other genomes.
 * While marker gene set is not universal, upto some extend it will reflect the completeness of the genome.
 
-The below information was obtained by running commands:
-
-`checkm analyze /home/supraja/Genome_project/DNA_data/CheckM/CheckM_29_results/lineage.ms \
-/home/supraja/Genome_project/DNA_data/MetaBat/bins29/bins_fa_files -x .fa \
-/home/supraja/Genome_project/DNA_data/CheckM/analyse`
-
-
 We will obtain bins and storage as two directories. Then run:
 
 `checkm qa /home/supraja/Genome_project/DNA_data/CheckM/CheckM_29_results/lineage.ms \
 /home/supraja/Genome_project/DNA_data/CheckM/analyse`
 
-The complete table generated below can be found [here](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_29_stat.tsv)
+The complete qa table generated below can be found [here]()
 
 |Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
 |:----|:----|:----|:----|:----|
@@ -234,7 +237,7 @@ The complete table generated below can be found [here](https://github.com/Supraj
 |bins_29_9|k__Bacteria (UID203)|16.46|0|0|
 |bins_29_1|root (UID1)|4.17|0|0|
 
-The below graph can be obtained by using the [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin_qa_plot.sh)
+The below graph can be obtained by using the [Script](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin29_qa_plot.sh)
 
 ![bin_qa_plot](https://github.com/Supraja-SP/Genome-Analysis/assets/129285507/29bff72a-1428-4130-bf16-25f170a71779)
 
@@ -248,8 +251,7 @@ We will obtain bins and storage as two directories. Then run:
 
 `checkm qa /home/supraja/Genome_project/DNA_data/CheckM/CheckM_33_results/lineage.ms /home/supraja/Genome_project/DNA_data/CheckM/CheckM_33_results/analyse`
 
-The complete table generated below can be found [here]()
-
+The complete table generated below can be found [here](https://github.com/Supraja-SP/Genome-Analysis/blob/main/bin33_qa.tsv)
 
 |Bin Id|Marker lineage|Completeness|Contamination|Strain heterogeneity|
 |:----|:----|:----|:----|:----|
